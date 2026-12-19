@@ -61,7 +61,7 @@ static size_t g_wr_prot_len = 0;
 int cmpcl_CMPwrite_CertConfCont_der( unsigned char **p,
         unsigned char *start, cmp_ctx *ctx)
 {
-    int ret;
+    int ret = 0;
     size_t len = 0;
     size_t hash_len;
     unsigned char *hash;
@@ -78,7 +78,7 @@ int cmpcl_CMPwrite_CertConfCont_der( unsigned char **p,
 
     hash = mbedtls_calloc(1, MBEDTLS_MD_MAX_SIZE);
     if (!hash) {
-        len = -1;
+        ret = CMPCL_ERR_MEMORY_ALLOCATION;
         goto err;
     }
 
@@ -216,7 +216,7 @@ int cmpcl_CMPwrite_CertConfCont_der( unsigned char **p,
 
     err:
     mbedtls_free(hash);
-    return( (int) len );
+    return( ret < 0 ? ret : (int) len );
 }
 
 
